@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#030812">
+    <meta name="description"
+        content="FrostX Nitro Rush — Two Screens interactive brand activation. Drive from a second browser tab or phone controller to unlock FrostX Zero rewards.">
+    <title>FrostX Zero — Nitro Rush | Two Screens Brand Experience</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <div id="splash" title="Click to skip">
+        <svg class="splash-mark" viewBox="0 0 80 80" fill="none">
+            <polygon points="40,4 72,22 72,58 40,76 8,58 8,22" fill="#071a33" stroke="#00e5ff" stroke-width="2.5" />
+            <path d="M23 52L30 26H48L46 33H36L34 39H43L41 46H32L30 52H23Z" fill="#f0f8ff" />
+            <path d="M47 26H55L58 34L62 26H68L61 39L67 52H59L55 44L51 52H44L51 39L47 26Z" fill="#00e5ff" />
+        </svg>
+        <div class="splash-word">FROST<span>X</span> ZERO</div>
+        <div class="splash-bar">
+            <div class="splash-bar-fill"></div>
+        </div>
+        <div class="splash-sub">Two Screens Activation • 2026</div>
+    </div>
+
+
+    <section id="screen-landing" class="screen">
+        <canvas id="landing-bg"></canvas>
+
+        <header class="lobby-nav">
+            <div class="brand-lockup">
+                <svg viewBox="0 0 40 40" fill="none">
+                    <polygon points="20,2 37,11 37,29 20,38 3,29 3,11" fill="#071a33" stroke="#00e5ff"
+                        stroke-width="2" />
+                    <path d="M11 26L15 13H24L23 16.5H18L17 19.5H21.5L20.5 23H16L15 26H11Z" fill="#f0f8ff" />
+                    <path d="M24 13H28L29.5 17L31.5 13H34.5L31 19.5L34 26H30L28 22L26 26H22.5L26 19.5L24 13Z"
+                        fill="#00e5ff" />
+                </svg>
+                <span>FROST<span style="color:var(--cyan);">X</span></span>
+                <span class="zero">CRYO ZERO</span>
+            </div>
+
+            <div class="lobby-nav-right">
+                <button class="btn btn-ghost btn-sm" id="btn-nav-htp">How to Play</button>
+                <button class="btn btn-ghost btn-sm" id="btn-nav-lb">Leaderboard</button>
+                <div class="pill" id="landing-peer-pill">
+                    <span class="dot waiting" id="landing-peer-dot"></span>
+                    <span id="landing-peer-text">Room ready</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="lobby-main">
+            <div class="hero-panel">
+                <div class="eyebrow">● Limited Drop • Two-Screen Campaign Experience</div>
+                <h1 class="brand-title">FROSTX NITRO RUSH</h1>
+                <p class="brand-sub">
+                    Run the <strong>Game Screen</strong> on your desktop display and pair the live
+                    <strong>Controller</strong> on a second tab or window — collect Cryo Cans, chain
+                    <strong>Sub-Zero</strong> drifts, and unlock your <strong>FrostX Zero</strong> drop code.
+                </p>
+
+                <div class="mode-row">
+                    <div class="mode-switch" role="tablist" aria-label="Game Mode">
+                        <button class="mode-btn active" data-game-mode="sprint" type="button">Campaign Sprint •
+                            90s</button>
+                        <button class="mode-btn" data-game-mode="endless" type="button">Endless Rush</button>
+                    </div>
+                    <span class="mode-note" id="mode-note">Rank S+ unlocks 25% off + Free Chill Pack</span>
+                </div>
+
+                <div class="room-bar">
+                    <span class="room-label">Room</span>
+                    <input id="room-input" class="room-input" maxlength="6" aria-label="Room code" value="FX01">
+                    <button class="btn btn-sm" id="btn-new-room">New</button>
+                    <div style="flex:1"></div>
+                    <button class="btn btn-sm" id="btn-copy-link">Copy Controller Link</button>
+                </div>
+
+                <div class="role-grid">
+                    <button class="role-card" id="btn-pick-game" type="button">
+                        <div class="role-head">
+                            <div class="role-icon">🖥️</div>
+                            <div class="role-title">Game Screen</div>
+                        </div>
+                        <div class="role-desc">Display view with branded arctic track, sponsored billboards, Cryo Cans,
+                            nitro warp &amp; synth audio.</div>
+                        <div class="role-tag">Launch here →</div>
+                    </button>
+
+                    <button class="role-card ctrl" id="btn-pick-controller" type="button">
+                        <div class="role-head">
+                            <div class="role-icon">🎮</div>
+                            <div class="role-title">Controller</div>
+                        </div>
+                        <div class="role-desc">Phone-as-pad view with slider, buttons, wheel, tilt gyro, nitro ring,
+                            haptics &amp; live reward card.</div>
+                        <div class="role-tag">Pair here →</div>
+                    </button>
+                </div>
+
+                <div class="landing-actions">
+                    <button class="btn btn-primary" id="btn-launch-both" type="button">⚡ Launch Game + Pop Out
+                        Controller</button>
+                    <button class="btn" id="btn-open-ctrl-tab" type="button">Open Controller Tab</button>
+                </div>
+            </div>
+
+
+            <div class="showcase">
+                <div class="can-stage">
+                    <div class="can-badge tl">0G Sugar • 200mg Cryo</div>
+                    <svg class="can-svg" viewBox="0 0 220 380" xmlns="http://www.w3.org/2000/svg"
+                        aria-label="FrostX Zero Cryo Edition Can">
+                        <defs>
+                            <linearGradient id="canMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#0b1f36" />
+                                <stop offset="22%" stop-color="#1d4973" />
+                                <stop offset="38%" stop-color="#87ecff" />
+                                <stop offset="50%" stop-color="#e9fcff" />
+                                <stop offset="68%" stop-color="#16436d" />
+                                <stop offset="88%" stop-color="#091a30" />
+                                <stop offset="100%" stop-color="#040d1a" />
+                            </linearGradient>
+                            <linearGradient id="canLid" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#4e6980" />
+                                <stop offset="35%" stop-color="#d7eef8" />
+                                <stop offset="65%" stop-color="#6b89a2" />
+                                <stop offset="100%" stop-color="#2a3f52" />
+                            </linearGradient>
+                            <linearGradient id="canAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00e5ff" />
+                                <stop offset="100%" stop-color="#3df5a7" />
+                            </linearGradient>
+                        </defs>
+
+                        <rect x="34" y="42" width="152" height="302" rx="18" fill="url(#canMetal)" />
+
+                        <path d="M34 150 L186 92 L186 248 L34 300 Z" fill="#041122" opacity="0.86" />
+                        <path d="M34 148 L186 90 L186 100 L34 158 Z" fill="url(#canAccent)" />
+                        <path d="M34 294 L186 242 L186 248 L34 302 Z" fill="url(#canAccent)" />
+
+                        <path d="M40 42 Q110 22 180 42 L176 54 Q110 38 44 54 Z" fill="url(#canLid)" />
+                        <ellipse cx="110" cy="34" rx="64" ry="12" fill="url(#canLid)" stroke="#1b3044"
+                            stroke-width="2" />
+                        <ellipse cx="110" cy="33" rx="54" ry="7" fill="#182a3b" opacity="0.6" />
+
+                        <ellipse cx="110" cy="32" rx="16" ry="4" fill="#d9f0fa" stroke="#3c5a72" stroke-width="1" />
+
+                        <path d="M36 334 Q110 358 184 334 L178 350 Q110 370 42 350 Z" fill="url(#canLid)" />
+
+                        <g transform="translate(82, 118) scale(0.72)">
+                            <polygon points="40,4 72,22 72,58 40,76 8,58 8,22" fill="#071a33" stroke="#00e5ff"
+                                stroke-width="3" />
+                            <path d="M23 52L30 26H48L46 33H36L34 39H43L41 46H32L30 52H23Z" fill="#f0f8ff" />
+                            <path d="M47 26H55L58 34L62 26H68L61 39L67 52H59L55 44L51 52H44L51 39L47 26Z"
+                                fill="#00e5ff" />
+                        </g>
+
+                        <text x="110" y="206" text-anchor="middle" fill="#f0f8ff" font-family="system-ui, sans-serif"
+                            font-size="30" font-weight="900" font-style="italic" letter-spacing="1">FROST<tspan
+                                fill="#00e5ff">X</tspan></text>
+                        <text x="110" y="226" text-anchor="middle" fill="#8bf5ff" font-family="system-ui, sans-serif"
+                            font-size="11" font-weight="800" letter-spacing="4">CRYO ZERO</text>
+                        <text x="110" y="246" text-anchor="middle" fill="#3df5a7" font-family="ui-monospace, monospace"
+                            font-size="9" font-weight="800" letter-spacing="2">SUB-ZERO BOOST</text>
+
+                        <text x="110" y="324" text-anchor="middle" fill="#a8d8ef" font-family="ui-monospace, monospace"
+                            font-size="9" font-weight="700" letter-spacing="1.5">0G SUGAR • 250ML</text>
+
+                        <circle cx="62" cy="84" r="3" fill="#fff" opacity="0.65" />
+                        <circle cx="56" cy="96" r="1.8" fill="#fff" opacity="0.5" />
+                        <circle cx="154" cy="272" r="2.6" fill="#fff" opacity="0.55" />
+                        <circle cx="164" cy="128" r="2" fill="#e6ffff" opacity="0.6" />
+                        <circle cx="72" cy="288" r="2.2" fill="#e6ffff" opacity="0.5" />
+
+                        <rect x="74" y="46" width="12" height="296" fill="#fff" opacity="0.16" />
+                    </svg>
+                    <div class="can-badge br">Up to 25% Off Drop</div>
+                </div>
+
+                <div class="steps-strip">
+                    <div class="step-mini">
+                        <div class="num">01</div>
+                        <div class="lbl">Pair Screens</div>
+                        <div class="sub">Live browser link</div>
+                    </div>
+                    <div class="step-mini">
+                        <div class="num">02</div>
+                        <div class="lbl">Rush &amp; Drift</div>
+                        <div class="sub">Collect Cryo Cans</div>
+                    </div>
+                    <div class="step-mini">
+                        <div class="num">03</div>
+                        <div class="lbl">Unlock Drop</div>
+                        <div class="sub">Code + Share Card</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="lobby-footer">
+            <div>© 2026 <strong>FROSTX LABS</strong> • Interactive Campaign Demo (Zero backend • Local demo data)</div>
+            <div class="footer-links">
+                <button class="btn btn-ghost btn-sm" id="btn-foot-motion">Motion: On</button>
+                <button class="btn btn-ghost btn-sm" id="btn-foot-terms">Terms &amp; Privacy</button>
+                <button class="btn btn-ghost btn-sm" id="btn-foot-agency">📊 Event HUD</button>
+            </div>
+        </footer>
+    </section>
+
+
+    <section id="screen-game" class="screen hidden">
+        <canvas id="game-canvas"></canvas>
+
+        <div class="hud">
+            <div class="hud-row">
+                <div class="hud-score-box">
+                    <div class="hud-kicker">FrostX Score</div>
+                    <div class="hud-score" id="hud-score">000000</div>
+                    <div class="hud-sub-row">
+                        <span class="combo-badge" id="hud-combo">x1</span>
+                        <span class="mono" id="hud-cans">🥫 0</span>
+                        <span class="mono" id="hud-best">BEST 0</span>
+                    </div>
+                </div>
+
+                <div class="hud-timer-pill" id="hud-timer-wrap">
+                    <span class="hud-kicker">Time Left</span>
+                    <span class="hud-timer-val" id="hud-timer">90.0</span>
+                </div>
+
+                <div class="hud-right-group hud-interactive">
+                    <div class="pill" id="game-link-pill">
+                        <span class="dot waiting" id="game-link-dot"></span>
+                        <span id="game-link-text">Waiting • <strong class="mono"
+                                id="game-room-badge">FX01</strong></span>
+                    </div>
+                    <button class="btn btn-sm" id="btn-game-popctrl" title="Pop out Controller window">🎮 Pad</button>
+                    <button class="btn btn-icon" id="btn-game-agency" title="Event HUD / Telemetry">📊</button>
+                    <button class="btn btn-icon" id="btn-game-fs" title="Fullscreen">⛶</button>
+                    <button class="btn btn-icon" id="btn-game-mute" title="Toggle Audio">🔊</button>
+                    <button class="btn btn-icon" id="btn-game-pause" title="Pause / Resume">⏸</button>
+                    <button class="btn btn-icon" id="btn-game-home" title="Campaign Lobby">⌂</button>
+                </div>
+            </div>
+
+            <div class="hud-row" style="align-items: flex-end;">
+                <div class="hud-bottom-left">
+                    <div class="shields-wrap" title="Hull Shields">
+                        <span class="hud-kicker" style="margin-right:4px;">Hull</span>
+                        <span class="shield-pip" id="shield-0"></span>
+                        <span class="shield-pip" id="shield-1"></span>
+                        <span class="shield-pip" id="shield-2"></span>
+                    </div>
+                    <div class="sector-box">
+                        <div class="sector-line">
+                            <span id="hud-sector">SECTOR 1</span>
+                            <span class="mono" id="hud-dist">0.0 km</span>
+                        </div>
+                        <div class="sector-track">
+                            <div class="sector-fill" id="hud-sector-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hud-bottom-right">
+                    <div class="nitro-meter" id="hud-nitro-box">
+                        <div class="nitro-head"><span>NITRO</span><span class="mono" id="hud-nitro-pct">65%</span></div>
+                        <div class="nitro-bar">
+                            <div class="nitro-fill" id="hud-nitro-fill"></div>
+                        </div>
+                    </div>
+                    <div class="speed-box">
+                        <div class="speed-val" id="hud-speed">0</div>
+                        <div class="speed-unit">KM/H</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout" id="game-callout"></div>
+
+
+        <div class="game-overlay" id="overlay-menu">
+            <div class="overlay-card">
+                <div class="pill" style="margin-bottom:10px;">
+                    <span class="dot waiting" id="menu-link-dot"></span>
+                    <span id="menu-link-text">Pair a controller or drive solo</span>
+                </div>
+                <h2 class="overlay-title" id="menu-mode-title">CAMPAIGN SPRINT • 90S</h2>
+                <p class="overlay-sub">
+                    Room <strong class="mono" id="menu-room-code">FX01</strong> • Collect <strong>FrostX Cryo
+                        Cans</strong>,
+                    chain close passes, and cross Sector Gates (+10s) to unlock up to <strong>25% OFF</strong>.
+                </p>
+                <div class="overlay-actions">
+                    <button class="btn btn-primary" id="btn-game-start">Start Race</button>
+                    <button class="btn" id="btn-menu-popout">Pop Out Controller</button>
+                    <button class="btn" id="btn-menu-htp">How to Play</button>
+                </div>
+                <div class="key-hint">
+                    Keyboard fallback: <kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd> Steer •
+                    <kbd>Space</kbd> Nitro • <kbd>Shift</kbd> Drift • <kbd>H</kbd> Horn • <kbd>P</kbd> Pause
+                </div>
+            </div>
+        </div>
+
+
+        <div class="game-overlay hidden" id="overlay-pause">
+            <div class="overlay-card">
+                <div class="eyebrow" style="margin-bottom:10px;">Paused</div>
+                <h2 class="overlay-title">RACE PAUSED</h2>
+                <p class="overlay-sub">Resume from this screen or directly from your paired Controller.</p>
+                <div class="overlay-actions">
+                    <button class="btn btn-primary" id="btn-game-resume">Resume</button>
+                    <button class="btn" id="btn-pause-restart">Restart</button>
+                    <button class="btn" id="btn-pause-home">Lobby</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-overlay hidden" id="overlay-gameover">
+            <div class="overlay-card wide">
+                <div class="result-header">
+                    <div class="rank-seal s" id="go-rank">A</div>
+                    <div style="text-align:left;">
+                        <div class="eyebrow" id="go-reason" style="margin-bottom:5px;">Sprint Complete</div>
+                        <h2 class="overlay-title" style="margin:0;font-size:clamp(24px,3.6vw,34px);" id="go-tier-name">
+                            SUB-ZERO FINISHER</h2>
+                    </div>
+                </div>
+
+                <div class="stat-grid-6">
+                    <div class="stat-box">
+                        <div class="val" id="go-score">0</div>
+                        <div class="lbl">Score</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="val" id="go-dist">0.0 km</div>
+                        <div class="lbl">Distance</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="val" id="go-top">0</div>
+                        <div class="lbl">Top km/h</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="val" id="go-cans">0</div>
+                        <div class="lbl">Cryo Cans</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="val" id="go-passes">0</div>
+                        <div class="lbl">Close Pass</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="val" id="go-combo">x1</div>
+                        <div class="lbl">Max Combo</div>
+                    </div>
+                </div>
+
+
+                <div class="reward-card">
+                    <div class="reward-top">
+                        <div>
+                            <div class="reward-kicker">🎁 Campaign Reward Unlocked</div>
+                            <div class="reward-headline" id="go-offer">20% OFF FROSTX ZERO</div>
+                        </div>
+                        <button class="btn btn-sm" id="btn-share-card" type="button">⬇ Share Card PNG</button>
+                    </div>
+                    <div class="code-row">
+                        <span class="code-val" id="go-code">FX-2026-ZERO</span>
+                        <button class="btn btn-primary btn-sm" id="btn-copy-code" type="button">Copy Code</button>
+                    </div>
+
+                    <form id="form-claim" class="hidden" novalidate>
+                        <div class="inline-form">
+                            <input class="field" id="claim-email" type="email"
+                                placeholder="you@domain.com (demo only — stored locally)">
+                            <button class="btn btn-sm" type="submit">Send Drop (Demo)</button>
+                        </div>
+                        <label class="consent-row">
+                            <input type="checkbox" id="claim-consent">
+                            <span>Demo consent: save this sample opt-in locally in your browser (no network request is
+                                sent).</span>
+                        </label>
+                    </form>
+                    <div
+                        style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                        <button class="btn btn-ghost btn-sm" id="btn-toggle-claim" type="button"
+                            style="color:var(--cyan-soft);padding-left:0;">✉ Save reward via email opt-in
+                            (demo)</button>
+                        <span style="font-size:10px;color:var(--muted);" id="claim-status-note"></span>
+                    </div>
+                    <div class="claim-done hidden" id="claim-done"></div>
+                </div>
+
+
+                <div class="inline-form" style="margin-bottom:14px;">
+                    <input class="field" id="lb-handle" maxlength="12"
+                        placeholder="Enter racer tag for Leaderboard (e.g. ACE)">
+                    <button class="btn btn-sm" id="btn-save-lb" type="button">Save Score</button>
+                    <button class="btn btn-sm" id="btn-go-lb" type="button">View Board</button>
+                </div>
+
+                <div class="overlay-actions">
+                    <button class="btn btn-primary" id="btn-game-retry">Race Again</button>
+                    <button class="btn" id="btn-go-switch-mode">Switch Mode</button>
+                    <button class="btn" id="btn-go-home">Campaign Lobby</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="screen-controller" class="screen hidden">
+        <div class="ctrl-top">
+            <div class="ctrl-telemetry">
+                <div class="brand-lockup" style="font-size:13px;gap:6px;">
+                    <svg viewBox="0 0 40 40" fill="none" style="width:22px;height:22px;">
+                        <polygon points="20,2 37,11 37,29 20,38 3,29 3,11" fill="#071a33" stroke="#00e5ff"
+                            stroke-width="2.2" />
+                        <path d="M11 26L15 13H24L23 16.5H18L17 19.5H21.5L20.5 23H16L15 26H11Z" fill="#f0f8ff" />
+                        <path d="M24 13H28L29.5 17L31.5 13H34.5L31 19.5L34 26H30L28 22L26 26H22.5L26 19.5L24 13Z"
+                            fill="#00e5ff" />
+                    </svg>
+                </div>
+                <div class="pill" style="padding:4px 9px;">
+                    <span class="dot waiting" id="ctrl-link-dot"></span>
+                    <span id="ctrl-link-text">Searching...</span>
+                </div>
+                <div class="tel-item"><span class="tel-lbl">Room</span><span class="tel-val cyan"
+                        id="ctrl-room-code">FX01</span></div>
+                <div class="tel-item"><span class="tel-lbl">Speed</span><span class="tel-val" id="ctrl-speed">0</span>
+                </div>
+                <div class="tel-item"><span class="tel-lbl">Score</span><span class="tel-val" id="ctrl-score">0</span>
+                </div>
+                <div class="tel-item"><span class="tel-lbl" id="ctrl-status-lbl">Time</span><span class="tel-val cyan"
+                        id="ctrl-status-val">90s</span></div>
+                <div class="tel-item"><span class="tel-lbl">Cans</span><span class="tel-val" id="ctrl-cans">0</span>
+                </div>
+                <div class="tel-item"><span class="tel-lbl">Ping</span><span class="tel-val cyan"
+                        id="ctrl-ping">--</span></div>
+            </div>
+
+            <div class="ctrl-utils">
+                <button class="btn btn-sm" id="btn-ctrl-pause" title="Pause / Resume">⏸</button>
+                <button class="btn btn-sm" id="btn-ctrl-restart" title="Restart">↻</button>
+                <button class="btn btn-sm" id="btn-ctrl-home" title="Lobby">⌂</button>
+            </div>
+        </div>
+
+        <div class="ctrl-banner" id="ctrl-banner">
+            <div class="ctrl-banner-text" id="ctrl-banner-text">
+                Waiting for Game Screen <span>Open Game tab on the same room</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm hidden" id="btn-ctrl-copy-reward" type="button">Copy Code</button>
+                <button class="btn btn-primary btn-sm" id="btn-ctrl-action" type="button">Open Game</button>
+            </div>
+        </div>
+
+        <div class="ctrl-mode-strip">
+            <div class="seg-tabs" role="tablist" aria-label="Steering Mode">
+                <button class="seg-tab active" data-steer-mode="pad" type="button">Pad + Slider</button>
+                <button class="seg-tab" data-steer-mode="wheel" type="button">Wheel</button>
+                <button class="seg-tab" data-steer-mode="tilt" type="button">Tilt Gyro</button>
+            </div>
+            <div class="steer-readout">
+                <span>STEER</span>
+                <div class="steer-mini-bar">
+                    <div class="steer-mini-thumb" id="ctrl-steer-dot"></div>
+                </div>
+                <span id="ctrl-steer-val" style="width:40px;text-align:right;">0%</span>
+            </div>
+        </div>
+
+        <div class="ctrl-deck">
+            <div class="ctrl-zone">
+                <div class="pad-steer-wrap" id="mode-pad">
+                    <div class="pad-buttons">
+                        <button class="steer-btn" id="btn-steer-left" type="button" aria-label="Steer Left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M15 18l-6-6 6-6" />
+                            </svg>
+                            <span>Left</span>
+                        </button>
+                        <button class="steer-btn" id="btn-steer-right" type="button" aria-label="Steer Right">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                            <span>Right</span>
+                        </button>
+                    </div>
+                    <div class="slider-track" id="steer-slider">
+                        <span class="slider-hint">Drag for analog steering</span>
+                        <div class="slider-knob" id="steer-knob">⇄</div>
+                    </div>
+                </div>
+
+                <div class="wheel-wrap hidden" id="mode-wheel">
+                    <div class="wheel-pad" id="wheel-pad">
+                        <svg class="wheel-svg" id="wheel-svg" viewBox="0 0 220 220">
+                            <defs>
+                                <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#27507d" />
+                                    <stop offset="50%" stop-color="#0e223d" />
+                                    <stop offset="100%" stop-color="#193d63" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="110" cy="110" r="92" fill="none" stroke="url(#rimGrad)" stroke-width="24" />
+                            <circle cx="110" cy="110" r="92" fill="none" stroke="rgba(127,243,255,0.38)"
+                                stroke-width="2" />
+                            <rect x="103" y="7" width="14" height="22" rx="4" fill="#00e5ff" />
+                            <path d="M26 110 L82 110 M138 110 L194 110 M110 138 L110 194" stroke="#1d3c62"
+                                stroke-width="22" stroke-linecap="round" />
+                            <circle cx="110" cy="110" r="32" fill="#0b1b33" stroke="#00e5ff" stroke-width="3" />
+                            <text x="110" y="114" text-anchor="middle" fill="#a8f5ff" font-family="system-ui"
+                                font-size="13" font-weight="900" font-style="italic">FX</text>
+                        </svg>
+                    </div>
+                    <div class="wheel-deg" id="wheel-deg">0°</div>
+                </div>
+
+                <div class="tilt-wrap hidden" id="mode-tilt">
+                    <div class="tilt-horizon">
+                        <div class="tilt-bar" id="tilt-bar"></div>
+                    </div>
+                    <div id="tilt-status" style="font-size:12px;color:var(--muted);max-width:260px;">Tilt your phone
+                        left or right like a steering wheel.</div>
+                    <button class="btn btn-primary btn-sm" id="btn-enable-tilt" type="button">Enable Tilt
+                        Sensor</button>
+                </div>
+            </div>
+
+            <div class="ctrl-zone action-zone">
+                <div class="nitro-btn-wrap">
+                    <svg class="nitro-ring" viewBox="0 0 180 180">
+                        <defs>
+                            <linearGradient id="nitroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#009dff" />
+                                <stop offset="55%" stop-color="#00e5ff" />
+                                <stop offset="100%" stop-color="#61ffd1" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="bg" cx="90" cy="90" r="80" />
+                        <circle class="fg" id="ctrl-nitro-ring" cx="90" cy="90" r="80" stroke-dasharray="502.65"
+                            stroke-dashoffset="175" />
+                    </svg>
+                    <button class="nitro-btn ready" id="btn-nitro" type="button">
+                        <span class="big">NITRO</span>
+                        <span class="pct" id="ctrl-nitro-pct">65%</span>
+                    </button>
+                </div>
+                <div class="sub-actions">
+                    <button class="drift-btn" id="btn-drift" type="button"><span>DRIFT / BRAKE</span><small>CHARGES
+                            NITRO</small></button>
+                    <button class="horn-btn" id="btn-horn" type="button"><span>📢 HORN</span></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="modal-backdrop hidden" id="modal-htp">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>How to Play</h3>
+                <button class="btn btn-icon btn-sm" data-close="modal-htp">✕</button>
+            </div>
+            <div class="htp-grid">
+                <div class="htp-card">
+                    <div class="ico">📱</div>
+                    <div class="t">1. Pair Two Screens</div>
+                    <div class="d">Open the Game on one tab and Controller in a pop-out window or second tab on the same
+                        room code.</div>
+                </div>
+                <div class="htp-card">
+                    <div class="ico">⚡</div>
+                    <div class="t">2. Drift &amp; Nitro</div>
+                    <div class="d">Hold Drift around curves to spark-charge your Nitro tank. Fire Nitro for 360+ km/h
+                        warp speed.</div>
+                </div>
+                <div class="htp-card">
+                    <div class="ico">🥫</div>
+                    <div class="t">3. Unlock Drops</div>
+                    <div class="d">Collect FrostX Cryo Cans and pass rivals closely to build your multiplier and unlock
+                        higher reward tiers.</div>
+                </div>
+            </div>
+            <table class="tier-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Score Target</th>
+                        <th>Reward Tier (Demo)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="color:var(--gold);font-weight:900;">S+</td>
+                        <td class="mono">45,000+</td>
+                        <td>25% OFF + Free Chill Pack</td>
+                    </tr>
+                    <tr>
+                        <td style="color:var(--mint);font-weight:900;">S</td>
+                        <td class="mono">28,000+</td>
+                        <td>20% OFF FrostX Zero</td>
+                    </tr>
+                    <tr>
+                        <td style="color:var(--cyan-soft);font-weight:900;">A</td>
+                        <td class="mono">15,000+</td>
+                        <td>15% OFF FrostX Zero</td>
+                    </tr>
+                    <tr>
+                        <td style="color:var(--text);font-weight:900;">B / C</td>
+                        <td class="mono">Any Finish</td>
+                        <td>10% OFF FrostX Zero</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="modal-lb">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>Campaign Leaderboard</h3>
+                <button class="btn btn-icon btn-sm" data-close="modal-lb">✕</button>
+            </div>
+            <p style="font-size:11px;color:var(--muted);margin:0 0 12px;">Local browser rankings seeded with demo
+                racers. Your saved scores persist in this browser.</p>
+            <table class="tier-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Racer</th>
+                        <th>Mode</th>
+                        <th>Cans</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody id="lb-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="modal-terms">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>Campaign Terms &amp; Privacy</h3>
+                <button class="btn btn-icon btn-sm" data-close="modal-terms">✕</button>
+            </div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.6;">
+                <p><strong style="color:var(--text);">Interactive Demo Notice:</strong> FrostX Zero Nitro Rush is a
+                    self-contained front-end brand game demonstration. Promo codes (<code>FX-XXXX-26</code>),
+                    leaderboard rankings, email opt-in submissions, and KPI analytics are <strong>simulated
+                        locally</strong> inside your browser’s <code>localStorage</code>. No personal data leaves your
+                    device and no network requests are made.</p>
+                <p><strong style="color:var(--text);">Production Readiness Hooks:</strong> In a live agency deployment,
+                    the client-side reward, opt-in, leaderboard, and KPI emitters cleanly map to backend campaign APIs,
+                    CRM webhooks, GA4/GTM event buses, and QR-linked mobile WebSocket/WebRTC rooms.</p>
+                <p><strong style="color:var(--text);">Accessibility &amp; Safety:</strong> Toggle Reduced Motion from
+                    the footer at any time. Audio begins only after user interaction and can be muted instantly from the
+                    Game HUD.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <aside id="drawer-agency" aria-label="Agency Event HUD">
+        <div class="modal-head">
+            <h3>Event HUD • QA</h3>
+            <button class="btn btn-icon btn-sm" id="btn-close-agency">✕</button>
+        </div>
+        <p style="font-size:11px;color:var(--muted);margin:0 0 8px;">Live booth &amp; campaign telemetry persisted
+            locally. Open directly anytime with <code>?client=1</code>.</p>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="k">Total Plays</div>
+                <div class="v" id="kpi-plays">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="k">Avg Score</div>
+                <div class="v" id="kpi-avg">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="k">Best Score</div>
+                <div class="v" id="kpi-best">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="k">Cans Collected</div>
+                <div class="v" id="kpi-cans">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="k">Rewards Unlocked</div>
+                <div class="v" id="kpi-rewards">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="k">Promo Copies</div>
+                <div class="v" id="kpi-copies">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="k">Share Cards</div>
+                <div class="v" id="kpi-shares">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="k">Opt-In Demos</div>
+                <div class="v" id="kpi-leads">0</div>
+            </div>
+        </div>
+
+        <div class="tech-list" id="kpi-tech">
+            <div>FPS: <b>--</b></div>
+            <div>Link: <b>waiting</b></div>
+            <div>Transport: <b>--</b></div>
+            <div>Latency: <b>--</b></div>
+            <div>Room: <b>--</b></div>
+            <div>Viewport: <b>--</b></div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="btn-export-kpi">Export KPI JSON</button>
+            <button class="btn btn-sm" id="btn-reset-kpi">Reset Demo Data</button>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
