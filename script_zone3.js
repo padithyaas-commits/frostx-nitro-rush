@@ -28,7 +28,7 @@ function ensureAudio() {
     masterGain.connect(zzfxX.destination);
   }
   if (zzfxX.state === 'suspended') {
-    zzfxX.resume();
+    zzfxX.resume().catch(() => {});
   }
   return zzfxX;
 }
@@ -114,7 +114,7 @@ function zzfxG(
           : i < attack + decay + sustain
             ? sustainVolume
             : i < total - delay
-              ? ((total - i - delay) / release) * sustainVolume
+              ? (release > 0 ? ((total - i - delay) / release) * sustainVolume : 0)
               : 0;
       const trem = repeatTime ? 1 - tremolo + tremolo * Math.sin((PI2 * i) / repeatTime) : 1;
       s = trem * (raw < 0 ? -1 : 1) * (Math.abs(raw) ** shapeCurve) * env;
@@ -172,7 +172,7 @@ window.playSFX = function playSFX(type, combo = 1) {
   if (type === 'score') {
     const clamped = Math.max(1, Math.min(Number(combo) || 1, 12));
     const scale = Math.pow(2, ((clamped - 1) * 1.5) / 12);
-    params[2] = (params[2] ?? 220) * scale;
+    params[2] = (params[2] != null ? params[2] : 220) * scale;
     if (params[10]) params[10] *= scale;
   }
   zzfx(...params);

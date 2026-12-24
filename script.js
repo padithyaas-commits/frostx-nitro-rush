@@ -5,6 +5,20 @@
     const $ = (id) => document.getElementById(id);
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
     const lerp = (a, b, t) => a + (b - a) * t;
+    const roundRectPath = (ctx, x, y, w, h, r) => {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+            ctx.roundRect(x, y, w, h, rad);
+        } else {
+            ctx.moveTo(x + rad, y);
+            ctx.arcTo(x + w, y, x + w, y + h, rad);
+            ctx.arcTo(x + w, y + h, x, y + h, rad);
+            ctx.arcTo(x, y + h, x, y, rad);
+            ctx.arcTo(x, y, x + w, y, rad);
+            ctx.closePath();
+        }
+    };
     const safeGetLS = (k) => { try { return localStorage.getItem(k); } catch (_e) { return null; } };
     const safeSetLS = (k, v) => { try { localStorage.setItem(k, v); } catch (_e) { } };
     const safeReplaceUrl = (u) => { try { history.replaceState(null, '', u); } catch (_e) { } };
@@ -144,7 +158,7 @@
         ctx.fillStyle = 'rgba(0,229,255,0.16)';
         ctx.strokeStyle = run.rank.startsWith('S') ? '#ffd86b' : '#00e5ff';
         ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.roundRect(410, 310, 260, 200, 36); ctx.fill(); ctx.stroke();
+        roundRectPath(ctx, 410, 310, 260, 200, 36); ctx.fill(); ctx.stroke();
         ctx.fillStyle = run.rank.startsWith('S') ? '#ffd86b' : '#ffffff';
         ctx.font = 'italic 900 112px system-ui, sans-serif';
         ctx.fillText(run.rank, 540, 446);
@@ -173,7 +187,7 @@
             ctx.fillStyle = 'rgba(6,20,40,0.88)';
             ctx.strokeStyle = 'rgba(135,222,255,0.28)';
             ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.roundRect(bx, 765, 198, 120, 18); ctx.fill(); ctx.stroke();
+            roundRectPath(ctx, bx, 765, 198, 120, 18); ctx.fill(); ctx.stroke();
             ctx.fillStyle = '#8fb2ce'; ctx.font = '800 20px system-ui, sans-serif'; ctx.fillText(k, bx + 99, 808);
             ctx.fillStyle = '#00e5ff'; ctx.font = '900 36px ui-monospace, monospace'; ctx.fillText(v, bx + 99, 858);
         });
@@ -182,7 +196,7 @@
         ctx.fillStyle = 'rgba(5,16,32,0.92)';
         ctx.strokeStyle = '#3df5a7';
         ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.roundRect(140, 1020, 800, 170, 24); ctx.fill(); ctx.stroke();
+        roundRectPath(ctx, 140, 1020, 800, 170, 24); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#3df5a7'; ctx.font = '800 24px system-ui, sans-serif';
         ctx.fillText('REWARD UNLOCKED: ' + run.offer, 540, 1082);
         ctx.fillStyle = '#ffffff'; ctx.font = '900 48px ui-monospace, monospace';
@@ -436,7 +450,7 @@
 
             this.state = 'menu';
             this.position = 0; this.playerX = 0; this.speed = 0;
-            this.baseMaxSpeed = 12200; this.nitroMaxSpeed = 18800;
+            this.baseMaxSpeed = 18500; this.nitroMaxSpeed = 27500;
             this.score = 0; this.bestScore = Number(safeGetLS('frostx_best_score') || 0);
             this.distance = 0; this.sector = 1; this.sectorLen = 2200;
             this.topKmh = 0; this.shields = 3; this.timeLeft = 90;
@@ -449,8 +463,9 @@
             this.fps = 60; this.fpsAcc = 0; this.fpsFrames = 0;
             this.lastRunResult = null;
 
-            this.remoteInput = { steer: 0, nitro: false, drift: false, ts: 0 };
-            this.keys = { left: false, right: false, nitro: false, drift: false };
+            this.remoteInput = { steer: 0, gas: false, nitro: false, drift: false, ts: 0 };
+            this.keys = { left: false, right: false, gas: false, nitro: false, drift: false };
+            this.touch = { left: false, right: false, gas: false, nitro: false, drift: false };
 
             this._buildStars(); this._buildBoostLines(); this._buildTrack(); this._bindEvents(); this.resize();
             this._syncModeUI();
@@ -534,11 +549,12 @@
             this._onResize = () => this.resize();
             this._onKeyDown = (e) => {
                 if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-                if (['ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+                if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) e.preventDefault();
                 if (e.code === 'Escape' && closeTopOverlay()) return;
                 this.sfx.unlock();
                 if (e.code === 'ArrowLeft' || e.code === 'KeyA') this.keys.left = true;
                 if (e.code === 'ArrowRight' || e.code === 'KeyD') this.keys.right = true;
+                if (e.code === 'ArrowUp' || e.code === 'KeyW') this.keys.gas = true;
                 if (e.code === 'Space') this.keys.nitro = true;
                 if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'ArrowDown' || e.code === 'KeyS') this.keys.drift = true;
                 if (e.code === 'KeyH') this.triggerHorn();
@@ -548,16 +564,35 @@
             this._onKeyUp = (e) => {
                 if (e.code === 'ArrowLeft' || e.code === 'KeyA') this.keys.left = false;
                 if (e.code === 'ArrowRight' || e.code === 'KeyD') this.keys.right = false;
+                if (e.code === 'ArrowUp' || e.code === 'KeyW') this.keys.gas = false;
                 if (e.code === 'Space') this.keys.nitro = false;
                 if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'ArrowDown' || e.code === 'KeyS') this.keys.drift = false;
+            };
+            this._onBlur = () => {
+                this.keys.left = this.keys.right = this.keys.gas = this.keys.nitro = this.keys.drift = false;
+                this.touch.left = this.touch.right = this.touch.gas = this.touch.nitro = this.touch.drift = false;
+                document.querySelectorAll('#game-touch-pad .pressed').forEach((el) => el.classList.remove('pressed'));
             };
             window.addEventListener('resize', this._onResize);
             window.addEventListener('keydown', this._onKeyDown);
             window.addEventListener('keyup', this._onKeyUp);
+            window.addEventListener('blur', this._onBlur);
+
+            this._bindTouchBtn('touch-left', 'left');
+            this._bindTouchBtn('touch-right', 'right');
+            this._bindTouchBtn('touch-gas', 'gas');
+            this._bindTouchBtn('touch-brake', 'drift');
+            this._bindTouchBtn('touch-nitro', 'nitro');
 
             this.unsub = this.bus.on((type, p) => {
                 if (type === 'input') {
-                    this.remoteInput = { steer: clamp(Number(p.steer) || 0, -1, 1), nitro: !!p.nitro, drift: !!p.drift, ts: Date.now() };
+                    this.remoteInput = {
+                        steer: clamp(Number(p.steer) || 0, -1, 1),
+                        gas: !!p.gas,
+                        nitro: !!p.nitro,
+                        drift: !!p.drift,
+                        ts: Date.now()
+                    };
                 } else if (type === 'cmd') {
                     this.sfx.unlock();
                     if (p.action === 'start' || p.action === 'restart') this.startRace();
@@ -606,11 +641,40 @@
             this.raf = requestAnimationFrame(loop);
         }
 
+        _bindTouchBtn(id, field) {
+            const el = $(id);
+            if (!el) return;
+            const down = (e) => {
+                e.preventDefault();
+                this.sfx.unlock();
+                try { el.setPointerCapture(e.pointerId); } catch (_e) {}
+                this.touch[field] = true;
+                el.classList.add('pressed');
+            };
+            const up = () => {
+                this.touch[field] = false;
+                el.classList.remove('pressed');
+            };
+            el.addEventListener('pointerdown', down);
+            el.addEventListener('pointerup', up);
+            el.addEventListener('pointercancel', up);
+            el._fxDown = down;
+            el._fxUp = up;
+        }
+
         destroy() {
             this.running = false; cancelAnimationFrame(this.raf);
             window.removeEventListener('resize', this._onResize);
             window.removeEventListener('keydown', this._onKeyDown);
             window.removeEventListener('keyup', this._onKeyUp);
+            window.removeEventListener('blur', this._onBlur);
+            ['touch-left', 'touch-right', 'touch-gas', 'touch-brake', 'touch-nitro'].forEach((id) => {
+                const el = $(id);
+                if (!el || !el._fxDown) return;
+                el.removeEventListener('pointerdown', el._fxDown);
+                el.removeEventListener('pointerup', el._fxUp);
+                el.removeEventListener('pointercancel', el._fxUp);
+            });
             if (this.unsub) this.unsub();
             this.sfx.updateDrive(0, false, false, false);
         }
@@ -668,9 +732,14 @@
 
         _getInput() {
             const rf = Date.now() - this.remoteInput.ts < 800;
-            const kb = (this.keys.right ? 1 : 0) - (this.keys.left ? 1 : 0);
-            const steer = rf && Math.abs(this.remoteInput.steer) > 0.01 ? this.remoteInput.steer : kb;
-            return { steer, nitro: this.keys.nitro || (rf && this.remoteInput.nitro), drift: this.keys.drift || (rf && this.remoteInput.drift) };
+            const localSteer = ((this.keys.right || this.touch.right) ? 1 : 0) - ((this.keys.left || this.touch.left) ? 1 : 0);
+            const steer = rf && Math.abs(this.remoteInput.steer) > 0.01 ? this.remoteInput.steer : localSteer;
+            return {
+                steer,
+                gas: this.keys.gas || this.touch.gas || (rf && this.remoteInput.gas),
+                nitro: this.keys.nitro || this.touch.nitro || (rf && this.remoteInput.nitro),
+                drift: this.keys.drift || this.touch.drift || (rf && this.remoteInput.drift)
+            };
         }
 
         _spawnSpark(x, y, vx, vy, color, size = 3, life = 0.45) {
@@ -692,9 +761,10 @@
             }
 
             if (this.state === 'menu') {
-                this.speed = 4800; this.position = (this.position + this.speed * dt) % this.trackLength;
-                const seg = this._findSeg(this.position); this.skyOffset += seg.curve * 0.002 * dt * 60;
-                this.playerX = Math.sin(this.time * 0.65) * 0.24; this.steerVisual = Math.cos(this.time * 0.65) * 0.2;
+                // Parked on the starting grid (never drives on its own)
+                this.speed = 0;
+                this.playerX = lerp(this.playerX, 0, dt * 6);
+                this.steerVisual = lerp(this.steerVisual, 0, dt * 8);
                 this.sfx.updateDrive(0, false, false, false);
                 if (now - this.lastTelemetry > 140) this.pushTelemetry(false, now);
                 return;
@@ -733,11 +803,21 @@
             this.drifting = inp.drift && this.speed > 2600;
 
             const sm = 1 + Math.min(this.sector - 1, 8) * 0.045;
-            const targetMax = (this.boosting ? this.nitroMaxSpeed : this.baseMaxSpeed) * sm * (this.drifting ? 0.82 : 1);
-            this.speed += (this.boosting ? 11800 : (this.drifting ? -3200 : 5600)) * dt;
-            if (this.speed > targetMax) this.speed = lerp(this.speed, targetMax, dt * 3.8);
-            if (this.speed < 2100 && !this.drifting) this.speed = Math.min(targetMax, this.speed + 5000 * dt);
-            if (this.drifting && this.speed < 3400) this.speed = 3400;
+            const maxSpd = (this.boosting ? this.nitroMaxSpeed : this.baseMaxSpeed) * sm * (this.drifting ? 0.82 : 1);
+
+            // 100% manual throttle & braking — car stops cleanly when released
+            if (this.boosting) {
+                this.speed += 16500 * dt;
+                if (this.speed > maxSpd) this.speed = lerp(this.speed, maxSpd, dt * 4);
+            } else if (inp.drift) {
+                // Hard brake / drift slowdown down to 0
+                this.speed = Math.max(0, this.speed - 11500 * dt);
+            } else if (inp.gas) {
+                this.speed = Math.min(maxSpd, this.speed + 9600 * dt);
+            } else {
+                // Smooth coasting drag to full stop
+                this.speed = Math.max(0, this.speed - 4800 * dt);
+            }
 
             if (this.boosting) { this.nitro = Math.max(0, this.nitro - 28 * dt); this.shake = Math.max(this.shake, 0.22); }
             else if (this.drifting && Math.abs(inp.steer) > 0.15) {
@@ -749,7 +829,7 @@
 
             if (seg.boostPad && Math.abs(this.playerX - seg.boostOffset) < 0.38) {
                 this.nitro = Math.min(100, this.nitro + 220 * dt);
-                this.speed = Math.min(this.nitroMaxSpeed * sm * 1.08, this.speed + 9200 * dt);
+                this.speed = Math.min(this.nitroMaxSpeed * sm * 1.08, this.speed + 13500 * dt);
                 if (this.calloutTimer <= 0.1) this.showCallout('CRYO PAD BOOST!', '', 0.6);
             }
 
@@ -1041,8 +1121,8 @@
             }
             ctx.globalAlpha = 1;
 
-            if (this.boosting || this.speed > 13500) {
-                const str = this.boosting ? 1 : clamp((this.speed - 13500) / 4000, 0, 0.5);
+            if (this.boosting || this.speed > 16500) {
+                const str = this.boosting ? 1 : clamp((this.speed - 16500) / 6000, 0, 0.55);
                 ctx.strokeStyle = this.boosting ? `rgba(140,248,255,${0.42 * str})` : `rgba(255,255,255,${0.2 * str})`;
                 ctx.lineWidth = this.boosting ? 2.2 : 1.3;
                 const cx = w * 0.5, cy = h * 0.48, maxR = Math.hypot(w, h) * 0.6;
@@ -1149,7 +1229,7 @@
 
 
             const rx = x - cw * 0.5, ry = oy - ch * 0.5;
-            ctx.fillStyle = '#0b2542'; ctx.beginPath(); ctx.roundRect(rx, ry, cw, ch, cw * 0.16); ctx.fill();
+            ctx.fillStyle = '#0b2542'; roundRectPath(ctx, rx, ry, cw, ch, cw * 0.16); ctx.fill();
             ctx.strokeStyle = '#7ff5ff'; ctx.lineWidth = Math.max(1, cw * 0.07); ctx.stroke();
 
             ctx.fillStyle = '#00e5ff'; ctx.fillRect(rx + cw * 0.1, oy - ch * 0.12, cw * 0.8, ch * 0.24);
@@ -1213,7 +1293,7 @@
     class FrostXController {
         constructor(bus) {
             this.bus = bus;
-            this.steer = 0; this.btnLeft = false; this.btnRight = false;
+            this.steer = 0; this.btnLeft = false; this.btnRight = false; this.btnGas = false;
             this.sliderSteer = 0; this.wheelSteer = 0; this.tiltSteer = 0;
             this.nitro = false; this.drift = false; this.steerMode = 'pad';
             this.gameState = 'menu'; this.lastReward = null;
@@ -1237,7 +1317,7 @@
             const now = performance.now();
             if (!force && now - this.lastSend < 28) return;
             this.lastSend = now;
-            this.bus.send('input', { steer: Number(this.steer.toFixed(3)), nitro: this.nitro, drift: this.drift });
+            this.bus.send('input', { steer: Number(this.steer.toFixed(3)), gas: this.btnGas, nitro: this.nitro, drift: this.drift });
         }
         _bindBus() {
             this.unsub = this.bus.on((type, p) => {
@@ -1323,6 +1403,7 @@
             };
             hold($('btn-steer-left'), (v) => this.btnLeft = v);
             hold($('btn-steer-right'), (v) => this.btnRight = v);
+            hold($('btn-gas'), (v) => this.btnGas = v);
             hold($('btn-nitro'), (v) => this.nitro = v);
             hold($('btn-drift'), (v) => this.drift = v);
             const horn = $('btn-horn');
@@ -1402,7 +1483,7 @@
             });
 
             this._onBlur = () => {
-                this.btnLeft = this.btnRight = this.nitro = this.drift = false; this.sliderSteer = 0;
+                this.btnLeft = this.btnRight = this.btnGas = this.nitro = this.drift = false; this.sliderSteer = 0;
                 document.querySelectorAll('.pressed').forEach((el) => el.classList.remove('pressed'));
                 knob.style.transform = 'translateX(0px)'; this._sendInput(true);
             };
@@ -1420,11 +1501,12 @@
         }
         _bindKeys() {
             this._onKeyDown = (e) => {
-                if (['ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+                if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) e.preventDefault();
                 if (e.code === 'ArrowLeft' || e.code === 'KeyA') { this.btnLeft = true; $('btn-steer-left').classList.add('pressed'); }
                 if (e.code === 'ArrowRight' || e.code === 'KeyD') { this.btnRight = true; $('btn-steer-right').classList.add('pressed'); }
+                if (e.code === 'ArrowUp' || e.code === 'KeyW') { this.btnGas = true; $('btn-gas').classList.add('pressed'); }
                 if (e.code === 'Space') { this.nitro = true; $('btn-nitro').classList.add('pressed'); }
-                if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyS') { this.drift = true; $('btn-drift').classList.add('pressed'); }
+                if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'ArrowDown' || e.code === 'KeyS') { this.drift = true; $('btn-drift').classList.add('pressed'); }
                 if (e.code === 'KeyH') this.bus.send('cmd', { action: 'horn' });
                 if (e.code === 'KeyP') this.bus.send('cmd', { action: 'pause' });
                 if (e.code === 'Enter') this.bus.send('cmd', { action: 'start' });
@@ -1433,8 +1515,9 @@
             this._onKeyUp = (e) => {
                 if (e.code === 'ArrowLeft' || e.code === 'KeyA') { this.btnLeft = false; $('btn-steer-left').classList.remove('pressed'); }
                 if (e.code === 'ArrowRight' || e.code === 'KeyD') { this.btnRight = false; $('btn-steer-right').classList.remove('pressed'); }
+                if (e.code === 'ArrowUp' || e.code === 'KeyW') { this.btnGas = false; $('btn-gas').classList.remove('pressed'); }
                 if (e.code === 'Space') { this.nitro = false; $('btn-nitro').classList.remove('pressed'); }
-                if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyS') { this.drift = false; $('btn-drift').classList.remove('pressed'); }
+                if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'ArrowDown' || e.code === 'KeyS') { this.drift = false; $('btn-drift').classList.remove('pressed'); }
                 this._sendInput(true);
             };
             window.addEventListener('keydown', this._onKeyDown);
@@ -1558,7 +1641,9 @@
     $('btn-close-agency').addEventListener('click', () => $('drawer-agency').classList.remove('open'));
     $('btn-export-kpi').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify({ campaign: 'FrostX Zero Nitro Rush', exportedAt: new Date().toISOString(), kpi }, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'frostx-campaign-kpi.json'; a.click();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'frostx-campaign-kpi.json'; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
         showToast('KPI report exported');
     });
     $('btn-reset-kpi').addEventListener('click', () => {
@@ -1574,6 +1659,13 @@
     $('btn-game-pause').addEventListener('click', () => game && game.togglePause());
     $('btn-game-popctrl').addEventListener('click', openControllerPopup);
     $('btn-menu-popout').addEventListener('click', openControllerPopup);
+    $('btn-game-touch').addEventListener('click', () => {
+        const on = document.body.classList.toggle('show-touch');
+        showToast(on ? 'On-screen touch controls ON' : 'On-screen touch controls OFF');
+    });
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+        document.body.classList.add('show-touch');
+    }
     $('btn-game-mute').addEventListener('click', () => { sfx.unlock(); sfx.setMuted(!sfx.muted); $('btn-game-mute').textContent = sfx.muted ? '🔇' : '🔊'; });
     $('btn-game-fs').addEventListener('click', () => {
         if (!document.fullscreenElement) {
@@ -1599,6 +1691,7 @@
     });
     $('form-claim').addEventListener('submit', (e) => {
         e.preventDefault();
+        if (!game || !game.lastRunResult) return;
         const email = $('claim-email').value.trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('claim-status-note').textContent = 'Enter a valid email'; return; }
         if (!$('claim-consent').checked) { $('claim-status-note').textContent = 'Check demo consent first'; return; }

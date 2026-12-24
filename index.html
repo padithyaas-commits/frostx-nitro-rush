@@ -242,6 +242,7 @@
                                 id="game-room-badge">FX01</strong></span>
                     </div>
                     <button class="btn btn-sm" id="btn-game-popctrl" title="Pop out Controller window">🎮 Pad</button>
+                    <button class="btn btn-icon" id="btn-game-touch" title="Toggle on-screen touch controls">🕹</button>
                     <button class="btn btn-icon" id="btn-game-agency" title="Event HUD / Telemetry">📊</button>
                     <button class="btn btn-icon" id="btn-game-fs" title="Fullscreen">⛶</button>
                     <button class="btn btn-icon" id="btn-game-mute" title="Toggle Audio">🔊</button>
@@ -284,6 +285,18 @@
             </div>
         </div>
 
+        <div class="game-touch-pad" id="game-touch-pad" aria-label="On-screen driving controls">
+            <div class="gtp-left">
+                <button class="gtp-btn" id="touch-left" type="button" aria-label="Steer Left">◀</button>
+                <button class="gtp-btn" id="touch-right" type="button" aria-label="Steer Right">▶</button>
+            </div>
+            <div class="gtp-right">
+                <button class="gtp-btn gtp-nitro" id="touch-nitro" type="button" aria-label="Nitro">⚡</button>
+                <button class="gtp-btn gtp-brake" id="touch-brake" type="button" aria-label="Brake or Drift">BRAKE</button>
+                <button class="gtp-btn gtp-gas" id="touch-gas" type="button" aria-label="Gas">GAS</button>
+            </div>
+        </div>
+
         <div class="callout" id="game-callout"></div>
 
 
@@ -305,7 +318,8 @@
                     <button class="btn" id="btn-menu-htp">How to Play</button>
                 </div>
                 <div class="key-hint">
-                    Keyboard fallback: <kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd> Steer •
+                    Desktop: <kbd>W</kbd>/<kbd>↑</kbd> Gas • <kbd>S</kbd>/<kbd>↓</kbd> Brake •
+                    <kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd> Steer •
                     <kbd>Space</kbd> Nitro • <kbd>Shift</kbd> Drift • <kbd>H</kbd> Horn • <kbd>P</kbd> Pause
                 </div>
             </div>
@@ -558,9 +572,9 @@
                         <span class="pct" id="ctrl-nitro-pct">65%</span>
                     </button>
                 </div>
-                <div class="sub-actions">
-                    <button class="drift-btn" id="btn-drift" type="button"><span>DRIFT / BRAKE</span><small>CHARGES
-                            NITRO</small></button>
+                <div class="sub-actions pedal-grid">
+                    <button class="gas-btn" id="btn-gas" type="button"><span>GAS</span><small>HOLD TO DRIVE</small></button>
+                    <button class="drift-btn" id="btn-drift" type="button"><span>BRAKE / DRIFT</span><small>STOP &amp; CHARGE</small></button>
                     <button class="horn-btn" id="btn-horn" type="button"><span>📢 HORN</span></button>
                 </div>
             </div>
@@ -584,7 +598,7 @@
                 <div class="htp-card">
                     <div class="ico">⚡</div>
                     <div class="t">2. Drift &amp; Nitro</div>
-                    <div class="d">Hold Drift around curves to spark-charge your Nitro tank. Fire Nitro for 360+ km/h
+                    <div class="d">Hold Drift around curves to spark-charge your Nitro tank. Fire Nitro for 550+ km/h
                         warp speed.</div>
                 </div>
                 <div class="htp-card">
